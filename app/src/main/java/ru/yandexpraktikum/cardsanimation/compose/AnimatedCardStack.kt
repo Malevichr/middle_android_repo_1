@@ -1,12 +1,7 @@
 package ru.yandexpraktikum.cardsanimation.compose
 
-import android.util.Log
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -50,8 +45,7 @@ fun AnimatedCardStack(cards: List<CardData>) {
     val cardCount = cards.size
     var isRotated by remember { mutableStateOf(false) }
 
-    // TODO: [Задание 2] Добавьте обработку жестов
-    // Подсказка: Используйте Modifier.pointerInput() с методом detectDragGestures()
+    var cardsList by remember { mutableStateOf(cards) }
 
     var movementDirection = MovementDirection.UP
 
@@ -70,7 +64,8 @@ fun AnimatedCardStack(cards: List<CardData>) {
                             }
 
                             else -> {
-
+                                if (isRotated.not())
+                                    cardsList = reorderCards(cardsList)
                             }
                         }
                     },
@@ -91,7 +86,7 @@ fun AnimatedCardStack(cards: List<CardData>) {
             },
         contentAlignment = Alignment.Center
     ) {
-        cards.forEachIndexed { i, cardData ->
+        cardsList.forEachIndexed { i, cardData ->
             key(cardData.imageResId) {
                 val targetRotation = calculateCardRotation(i, cardCount, isRotated)
 

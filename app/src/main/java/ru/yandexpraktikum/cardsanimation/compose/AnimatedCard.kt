@@ -27,8 +27,6 @@ fun AnimatedCard(
         targetRotation,
         animationSpec = tween(durationMillis = 300)
     )
-    // TODO: [Задание 1] Добавьте анимацию поворота карты
-    // Подсказка: используйте animateFloatAsState для плавной анимации
 
     Card(
         modifier = Modifier
