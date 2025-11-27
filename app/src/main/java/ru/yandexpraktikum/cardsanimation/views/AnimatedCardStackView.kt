@@ -27,16 +27,7 @@ class AnimatedCardStackView @JvmOverloads constructor(
                 distanceX: Float,
                 distanceY: Float
             ): Boolean {
-                movementDirection = if (abs(distanceX) < abs(distanceY)) {
-                    if (distanceY < 0)
-                        MovementDirection.DOWN
-                    else
-                        MovementDirection.UP
-                } else
-                    if (distanceX > 0)
-                        MovementDirection.RIGHT
-                    else
-                        MovementDirection.LEFT
+                movementDirection = direction(distanceX, -distanceY)
                 return true
             }
 
@@ -46,22 +37,43 @@ class AnimatedCardStackView @JvmOverloads constructor(
                 velocityX: Float,
                 velocityY: Float
             ): Boolean {
-                return false
+                movementDirection = direction(velocityX, velocityY)
+                return true
             }
         })
+
+    private fun direction(dx: Float, dy: Float): MovementDirection =
+        if (abs(dx) < abs(dy)) {
+            if (dy > 0)
+                MovementDirection.DOWN
+            else
+                MovementDirection.UP
+        } else
+            if (dx > 0)
+                MovementDirection.RIGHT
+            else
+                MovementDirection.LEFT
 
     // Нужно также переопределить onTouchEvent
     override fun onTouchEvent(event: MotionEvent): Boolean {
         gestureDetector.onTouchEvent(event)
-        return true
-    }
+        if (event.action == MotionEvent.ACTION_UP) {
+            when (movementDirection) {
+                MovementDirection.UP -> {
+                    isRotated = true
+                    updateCardPositions()
+                }
 
-    init {
-        isClickable = true
-        setOnClickListener {
-            isRotated = !isRotated
-            updateCardPositions()
+                MovementDirection.DOWN -> {
+                    isRotated = false
+                    updateCardPositions()
+                }
+
+                else -> {}
+            }
+
         }
+        return true
     }
 
     fun setCards(newCardDataList: List<CardData>) {
