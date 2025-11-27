@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import ru.yandexpraktikum.cardsanimation.model.CardData
+import ru.yandexpraktikum.cardsanimation.model.MovementDirection
 import kotlin.math.abs
 
 /**
@@ -31,13 +32,6 @@ fun calculateCardRotation(
         val angleStep = 45f / (cardCount - 1)
         22.5f - (cardIndex * angleStep)
     }
-}
-
-enum class MovementDirection {
-    UP,
-    DOWN,
-    LEFT,
-    RIGHT
 }
 
 data class CardSwapAnimationState(
