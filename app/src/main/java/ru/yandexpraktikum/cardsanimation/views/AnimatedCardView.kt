@@ -1,5 +1,6 @@
 package ru.yandexpraktikum.cardsanimation.views
 
+import android.animation.ObjectAnimator
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -42,6 +43,13 @@ class AnimatedCardView @JvmOverloads constructor(
         cardView.cardElevation = (4 + index * 1).toFloat() * resources.displayMetrics.density
     }
 
+    fun animateToRotation(targetRotation: Float, duration: Long = 300) {
+        val animateRotation = ObjectAnimator.ofFloat(this, "rotation", targetRotation)
+        animateRotation.apply {
+            this.duration = duration
+        }
+        animateRotation.start()
+    }
     // TODO: [Задание 1] Добавьте методы для анимации
     // Подсказка: используйте ObjectAnimator для плавной анимации
 
