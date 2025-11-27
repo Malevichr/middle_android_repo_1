@@ -1,6 +1,5 @@
 package ru.yandexpraktikum.cardsanimation.compose
 
-import android.util.Log
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -81,7 +80,6 @@ fun AnimatedCard(
         },
         animationSpec = tween(durationMillis = if (animationStep == 3) 300 else 800),
         finishedListener = {
-            Log.d("mlvc", isAnimating.toString() + animationStep)
             if (animationStep == 3 && isAnimating) onAnimationStepComplete.invoke(3)
         },
         label = "rotation"

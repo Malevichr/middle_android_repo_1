@@ -1,6 +1,5 @@
 package ru.yandexpraktikum.cardsanimation.compose
 
-import android.util.Log
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
@@ -63,12 +62,6 @@ fun AnimatedCardStack(cards: List<CardData>) {
             .pointerInput(isRotated) {
                 detectDragGestures(
                     onDragEnd = {
-                        Log.d(
-                            "mlvc",
-                            animationState.isAnimating.not()
-                                .toString() + animationState.animationStep
-                        )
-                        Log.d("mlvc", movementDirection.name)
 
                         if (animationState.isAnimating.not())
                             when (movementDirection) {
