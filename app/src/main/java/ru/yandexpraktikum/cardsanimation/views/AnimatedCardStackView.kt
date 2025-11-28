@@ -19,6 +19,7 @@ class AnimatedCardStackView @JvmOverloads constructor(
     private val cards = mutableListOf<AnimatedCardView>()
     private var isRotated = false
     private var movementDirection = MovementDirection.UP
+    private var swiped = false
     private val gestureDetector =
         GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
             override fun onScroll(
@@ -28,6 +29,7 @@ class AnimatedCardStackView @JvmOverloads constructor(
                 distanceY: Float
             ): Boolean {
                 movementDirection = direction(distanceX, -distanceY)
+                swiped = true
                 return true
             }
 
@@ -38,6 +40,7 @@ class AnimatedCardStackView @JvmOverloads constructor(
                 velocityY: Float
             ): Boolean {
                 movementDirection = direction(velocityX, velocityY)
+                swiped = true
                 return true
             }
         })
@@ -54,10 +57,9 @@ class AnimatedCardStackView @JvmOverloads constructor(
             else
                 MovementDirection.LEFT
 
-    // Нужно также переопределить onTouchEvent
     override fun onTouchEvent(event: MotionEvent): Boolean {
         gestureDetector.onTouchEvent(event)
-        if (event.action == MotionEvent.ACTION_UP) {
+        if (event.action == MotionEvent.ACTION_UP && swiped) {
             when (movementDirection) {
                 MovementDirection.UP -> {
                     isRotated = true
@@ -69,13 +71,14 @@ class AnimatedCardStackView @JvmOverloads constructor(
                     updateCardPositions()
                 }
 
-                else -> {}
+                else -> {
+                    startCardSwapAnimation(cards.first())
+                }
             }
-
+            swiped = false
         }
         return true
     }
-
     fun setCards(newCardDataList: List<CardData>) {
         cardDataList = newCardDataList
         setupCards()
@@ -132,8 +135,6 @@ class AnimatedCardStackView @JvmOverloads constructor(
             cardView.pivotX = cardWidth / 2f
             cardView.pivotY = cardHeight
 
-            // TODO: [Задание 1] Замените на метод, который анимирует движение карты
-//            cardView.rotation = targetRotation
             cardView.animateToRotation(targetRotation)
         }
     }
@@ -156,10 +157,4 @@ class AnimatedCardStackView @JvmOverloads constructor(
     fun reorderCards(cards: List<CardData>): List<CardData> {
         return cards.drop(1) + cards.first()
     }
-    // TODO: [Задание 2] Добавьте обработку жестов
-    // Подсказка: Используйте GestureDetector с методом onFling для обработки свайпов
-
-    // TODO: [Задание 3] Добавьте обработку вертикальных свайпов (вверх/вниз)
-
-    // TODO: [Задание 4] Добавьте обработку горизонтальных свайпов (влево/вправо)
 }

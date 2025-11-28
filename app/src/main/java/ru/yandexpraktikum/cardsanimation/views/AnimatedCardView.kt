@@ -29,14 +29,19 @@ class AnimatedCardView @JvmOverloads constructor(
         pivotY = height.toFloat()
     }
 
-    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        super.onSizeChanged(w, h, oldw, oldh)
-        pivotX = w / 2f
-        pivotY = h.toFloat()
-    }
+//    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+//        super.onSizeChanged(w, h, oldw, oldh)
+////        pivotX = w / 2f
+////        pivotY = h.toFloat()
+//    }
 
     fun setCardData(cardData: CardData) {
         cardImageView.setImageResource(cardData.imageResId)
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+//        Log.d("mlvc", "index=${pivotX} ${pivotY} ${x} ${y}")
     }
 
     fun setStackPosition(index: Int) {
